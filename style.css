@@ -1,0 +1,370 @@
+body {
+  background-color: #0d1117;
+  color: #e0e0e0;
+  font-family: 'Rajdhani', sans-serif;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dossier-header {
+  position: relative;
+  text-align: center;
+  padding: 40px 30px 20px;
+  color: #9ec9ff;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border-bottom: 1px solid rgba(158, 201, 255, 0.2);
+  width: 100%;
+  max-width: 900px;
+  background: url('assets/metal_texture.jpg') no-repeat center center;
+  background-size: cover;
+  border-radius: 5px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+header::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 150, 255, 0.05);
+  pointer-events: none;
+  border-radius: 5px;
+}
+
+.dossier-header h1 {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: 2.5rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #e0e0e0;
+  text-shadow: 
+    0 0 5px rgba(0, 150, 255, 0.8),
+    0 0 10px rgba(0, 200, 255, 0.6),
+    0 0 15px rgba(0, 200, 255, 0.4);
+  border-bottom: 2px solid rgba(0,150,255,0.6);
+  padding-bottom: 5px;
+  margin-bottom: 10px;
+  position: relative;
+  z-index: 1;
+}
+
+.dossier-header p {
+  font-family: 'Rajdhani', monospace;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #80d4ff;
+  text-shadow: 
+    0 0 3px rgba(0, 180, 255, 0.6), 
+    0 0 6px rgba(0, 180, 255, 0.4);
+  margin: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.odst-logo-container {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.odst-logo {
+    width: 120px;
+    filter: drop-shadow(0 0 8px rgba(102, 153, 255, 0.8));
+    transition: filter 0.3s ease;
+    cursor: pointer;
+}
+
+.odst-logo:hover {
+    filter: drop-shadow(0 0 12px rgba(102, 153, 255, 1));
+}
+
+.achievements {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 20px;
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 20px;
+  grid-auto-rows: 1fr;
+  align-items: start;
+}
+
+.achievement {
+  position: relative;
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(158, 201, 255, 0.15);
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 14px;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba(158, 201, 255, 0.05);
+  height: auto;
+  min-height: 150px;
+}
+
+.gamerscore {
+    position: absolute;
+    bottom: 8px;
+    right: 12px;
+    font-size: 0.9rem;
+    color: #80d4ff;
+    opacity: 0.8;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-shadow: 0 0 6px rgba(0, 180, 255, 0.4);
+    pointer-events: none;
+
+}
+
+.achievement > div {
+    flex: 1;
+}
+
+.achievement:hover {
+  background-color: rgba(255, 255, 255, 0.07);
+  transform: translateY(-3px);
+  box-shadow: 0 0 15px rgba(158, 201, 255, 0.2);
+}
+
+.achievement:hover .gamerscore {
+   opacity: 1;
+   text-shadow: 0 0 8px rgba(159, 201, 255, 0.8);
+}
+
+.achievement img {
+  width: 40px;
+  height: 40px;
+  filter: drop-shadow(0 0 6px rgba(158, 201, 255, 0.3));
+}
+
+.achievement h3 {
+  font-size: 1.2rem;
+  color: #9ec9ff;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.achievement p {
+  font-size: 0.9rem;
+  color: #a9b7c6;
+  margin: 3px 0 0 0;
+  line-height: 1.3;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at top, rgba(158, 201, 255, 0.1), transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* === Achievement Modal === */
+.achievement-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(6px);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.achievement-modal.show {
+  display: flex;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.modal-content {
+  position: relative;
+  overflow: hidden;
+  background: rgba(10,12,15,0.9);
+  border: 2px solid #00ffff;
+  box-shadow: 0 0 20px #00ffff99;
+  border-radius: 10px;
+  padding: 30px;
+  width: 320px;
+  max-width: 90%;
+  text-align: center;
+  color: #e0e0e0;
+  font-family: 'Rajdhani', sans-serif;
+}
+
+.modal-content img {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  margin-bottom: 10px;
+  filter: drop-shadow(0 0 6px #00ffff);
+}
+
+.modal-content h2 {
+  margin: 0 0 10px;
+  color: #00ffff;
+  text-shadow: 0 0 10px #00ffff;
+  font-size: 1.4em;
+}
+
+.modal-content p {
+  font-size: 1em;
+  line-height: 1.4;
+  color: #c0c0c0;
+}
+
+.close-btn {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  font-size: 24px;
+  color: #00ffff;
+  cursor: pointer;
+  text-shadow: 0 0 6px #00ffff;
+}
+
+/* === VISR Scan + Flicker === */
+.achievement-modal::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0,255,255,0.05) 0px,
+    rgba(0,255,255,0.05) 2px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+  mix-blend-mode: overlay;
+  opacity: 0.4;
+  animation: scanMove 6s linear infinite;
+}
+
+.modal-content.booting::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0,255,255,0.15) 0px,
+    rgba(0,255,255,0.15) 2px,
+    rgba(0,0,0,0.9) 4px
+  );
+  animation: visrBoot 0.4s steps(4) forwards;
+  pointer-events: none;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes scanMove {
+  from { background-position-y: 0; }
+  to { background-position-y: 100px; }
+}
+
+@keyframes visrBoot {
+  0% { opacity: 1; filter: contrast(200%) brightness(250%); }
+  25% { opacity: 0.6; }
+  50% { opacity: 0.8; }
+  75% { opacity: 0.4; }
+  100% { opacity: 0; }
+}
+
+.modal-content.booting {
+  transform: scale(0.95);
+  box-shadow: 0 0 60px rgba(0,191,255,1);
+  animation: pulseGlow 1.2s infinite alternate;
+}
+
+@keyframes pulseGlow {
+  0% { box-shadow: 0 0 15px #00bfff, 0 0 30px #00bfff; }
+  50% { box-shadow: 0 0 25px #00bfff, 0 0 50px #00bfff; }
+  100% { box-shadow: 0 0 15px #00bfff, 0 0 30px #00bfff; }
+}
+
+.achievement-modal.show #modal-icon {
+  transform: scale(1.1);
+  filter: drop-shadow(0 0 15px #00bfff) drop-shadow(0 0 25px #00bfff);
+}
+
+#modal-title {
+  text-shadow: 0 0 5px #00bfff, 0 0 10px #00bfff;
+}
+
+#modal-description {
+  text-shadow: 0 0 3px rgba(0,191,255,0.6);
+}
+
+/* PIXEL NOISE / SCANLINES */
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background-image: 
+    url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="2" height="2"><rect width="1" height="2" fill="rgba(255,255,255,0.03)"/><rect x="1" width="1" height="2" fill="rgba(0,0,0,0.03)"/></svg>');
+  background-repeat: repeat;
+  z-index: 9999;
+}
+
+#password-screen {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at center, #0f0f0f, #000);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  font-family: 'Rajdhani', sans-serif;
+  color: #00ffea;
+  text-align: center;
+  flex-direction: column;
+}
+
+.password-container input {
+  padding: 0.5rem 1rem;
+  font-size: 1.2rem;
+  margin: 1rem 0;
+  border: 2px solid #00ffea;
+  background: #000;
+  color: #00ffea;
+  outline: none;
+}
+
+.password-container button {
+  padding: 0.5rem 1.5rem;
+  font-size: 1.2rem;
+  border: 2px solid #00ffea;
+  background: #000;
+  color: #00ffea;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.password-container button:hover {
+  background: #00ffea;
+  color: #000;
+}
+
